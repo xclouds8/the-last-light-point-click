@@ -132,10 +132,10 @@ export function drawCabinetOpen(ctx, rect) {
   const wy = y + 150;
   ctx.fillStyle = '#b08d3f';
   ctx.beginPath();
-  ctx.ellipse(wx, wy + 34, 16, 7, 0, 0, Math.PI * 2);
+  ctx.ellipse(wx, wy + 34, 20, 8, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.strokeStyle = '#f5ead6';
-  ctx.lineWidth = 5;
+  ctx.lineWidth = 7;
   ctx.lineCap = 'round';
   ctx.beginPath();
   ctx.moveTo(wx, wy + 32);
