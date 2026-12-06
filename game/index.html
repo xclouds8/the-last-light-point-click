@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Light — a point-and-click game</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0e12; }
+  #wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  #stage { position: relative; width: 1280px; height: 720px; flex: 0 0 auto; transform-origin: center center; background: #1d2f3a; }
+  #scene { position: absolute; inset: 0; width: 1280px; height: 720px; display: block; }
+  #title { position: absolute; left: 24px; top: 12px; font: 700 34px Georgia, serif; color: #f2a541; text-shadow: 0 2px 8px #000; letter-spacing: 3px; margin: 0; }
+  #muteBtn { position: absolute; right: 20px; top: 14px; width: 42px; height: 42px; font: 22px Georgia, serif; color: #f5ead6; background: rgba(0,0,0,.55); border: 1px solid #b08d3f; border-radius: 6px; cursor: pointer; }
+  #muteBtn.off { opacity: .45; }
+  #hoverLabel { position: absolute; left: 50%; top: 76px; transform: translateX(-50%); font: 26px Georgia, serif; color: #f2a541; background: rgba(0,0,0,.6); padding: 4px 16px; border-radius: 4px; display: none; white-space: nowrap; }
+  #dialogue { position: absolute; left: 50%; bottom: 124px; transform: translateX(-50%); width: 980px; background: rgba(22,22,22,.88); border: 1px solid #b08d3f; border-radius: 6px; padding: 10px 20px 12px; text-align: center; }
+  #speaker { font: 700 14px Georgia, serif; color: #f2a541; letter-spacing: 4px; }
+  #line { font: 30px/1.3 Georgia, serif; color: #f5ead6; }
+  #inventory { position: absolute; left: 0; right: 0; bottom: 0; height: 112px; background: rgba(16,16,16,.88); border-top: 2px solid #b08d3f; display: flex; align-items: center; justify-content: center; gap: 30px; }
+  .slot { width: 88px; text-align: center; cursor: pointer; border-radius: 6px; padding: 4px 2px 2px; }
+  .slot img { width: 72px; height: 72px; object-fit: contain; display: block; margin: 0 auto; }
+  .slot .lbl { font: 24px Georgia, serif; color: #f5ead6; margin-top: 2px; }
+  .slot.sel { outline: 3px solid #f2a541; outline-offset: 2px; }
+  .slot.sel .lbl { color: #f2a541; }
+  #banner { position: absolute; left: 50%; top: 190px; transform: translateX(-50%); font: 700 54px Georgia, serif; color: #f2a541; background: rgba(20,16,8,.85); border: 2px solid #f2a541; padding: 10px 34px; border-radius: 8px; letter-spacing: 4px; display: none; white-space: nowrap; }
+  #againBtn { position: absolute; left: 50%; top: 300px; transform: translateX(-50%); font: 24px Georgia, serif; color: #1a1a1a; background: #b08d3f; border: none; border-radius: 6px; padding: 10px 24px; cursor: pointer; display: none; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <canvas id="scene" width="1280" height="720" aria-label="The lamp room of a lighthouse at dusk"></canvas>
+  <h1 id="title">THE LAST LIGHT</h1>
+  <button id="muteBtn" title="Mute (M)">♪</button>
+  <div id="hoverLabel"></div>
+  <div id="dialogue"><div id="speaker">ANSEL</div><div id="line"></div></div>
+  <div id="inventory"></div>
+  <div id="banner">THE LIGHT IS LIT</div>
+  <button id="againBtn">Play again</button>
+  <p id="status" role="status" aria-live="polite"></p>
+</div></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
