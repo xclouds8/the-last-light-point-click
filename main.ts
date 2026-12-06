@@ -49,7 +49,15 @@ if (existsSync(join(here, 'screenshots'))) {
 }
 
 try {
-  writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
+  const dossier = buildDossier(out, caps);
+  writeFileSync(join(out, 'dossier.json'), dossier);
+  const dossierBytes = Buffer.byteLength(dossier);
+  if (dossierBytes > 1572864) {
+    console.error(`main.ts: dossier.json is ${dossierBytes} bytes (max 1572864)`);
+    process.exitCode = 1;
+  } else {
+    console.log(`main.ts: wrote ${join(out, 'dossier.json')} (${dossierBytes} bytes)`);
+  }
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   console.error(refusalSummary(out, err));
